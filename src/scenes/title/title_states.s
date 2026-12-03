@@ -504,7 +504,9 @@ var_title_art_scroll = $040A
     @setup_fade_out:
     LDA #$00 ; Fade out
     LDX #MAIN_MENU_SCENE ; Menu scene
-    JSR InitFade
+    JSR RequestSceneTransition
+
+    ;JSR InitFade
     ;LDA #$01
     ;STA var_need_to_fade
 

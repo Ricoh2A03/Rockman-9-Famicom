@@ -357,7 +357,7 @@ STAGE_SELECT_STATES:
     JSR ClearSprites
 
     ; Set sprites
-    LDY #$E4
+    LDY #$E3
     LDX #$00
     @loop:
     LDA sprites_stage_select, X
@@ -501,8 +501,8 @@ STAGE_SELECT_STATES:
     CPX #$10
     BNE @spr_pal_loop
 
-    LDA #$01
-    JSR InitFade
+    ;LDA #$01
+    ;JSR InitFade
 
     RTS
 .endproc

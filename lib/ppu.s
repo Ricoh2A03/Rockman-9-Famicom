@@ -168,11 +168,9 @@ PALETTE     = $3F00
 
 ; A register:
 ; 0 - fade out, 1 - fade in
-; X register - scene to load after fade
-; Need to copy target palette to fade in
 .proc InitFade
     STA fadeMode
-    STX sceneToLoad
+    ;STX sceneToLoad
     LDA #$04
     STA fadeState
     STA fadeCount
@@ -208,8 +206,8 @@ PALETTE     = $3F00
     RTS
 
     @load_new_scene:
-    STA currentScene
-    JSR LoadScene
+    ;STA currentScene
+    ;JSR LoadScene
 
     RTS
 

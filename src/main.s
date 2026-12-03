@@ -10,6 +10,7 @@
 ; Defeated bosses - 1 byte (8 bits = 8 bosses)
 ; Lives - 1 byte
 ; E-Tanks - 1 byte
+;; Lives and E-Tanks (4 bits for lives and 4 for E-Tanks)
 ; Bolts - 2 bytes (999 cap)
 ; Beats - 1 byte
 ; Eddies - 1 byte
@@ -261,16 +262,22 @@ SCENE_BANK_TABLE:
     @main_loop:
         LDA #$00
         STA NMIFlag
-        ;DEC frameFinished
+        STA frameFinished
 
-        ; main loop here
         ; Check if need to update fade
         LDA fadeState
-        BEQ @check_buffer_load
+        BEQ @check_transition
 
         JSR UpdateFade
 
-        ;; Check if need to buffer tiles
+        ; Check if need to update transition
+        @check_transition:
+        LDA transitionRequested
+        BEQ @check_buffer_load
+
+        JSR UpdateSceneTransition
+
+        ; Check if need to buffer tiles
         @check_buffer_load:
         LDA buffer_load_state
         BEQ @update_scene
@@ -287,6 +294,8 @@ SCENE_BANK_TABLE:
         JSR famistudio_update
 
     @waste_time:
+        LDA #$01
+        STA frameFinished
         LDA NMIFlag
         BEQ @waste_time
         JMP @main_loop
@@ -403,9 +412,9 @@ SCENE_BANK_TABLE:
 
         INC frameCount
 
-        ;LDA frameFinished
-        ;BNE @dont_skip_nmi
-        ;JMP @end_nmi
+        LDA frameFinished
+        BNE @dont_skip_nmi
+        JMP @end_nmi
 
         @dont_skip_nmi:
         ; turn rendering off
@@ -414,9 +423,6 @@ SCENE_BANK_TABLE:
 
         LDA #$01 ; set NMI flag to true
         STA NMIFlag
-
-        ;; TEST IRQ
-        ;STA IRQ_ENABLE
 
         ;; Update palettes ;;
         LDA palBG_Flag
@@ -567,6 +573,8 @@ IRQ_UPDATE_TABLE:
     .byte $FF, $FF
     .word TitleSplits-1
 
+
+.include "scene_handler.s"
 
 
 .segment "CHR_ROM"

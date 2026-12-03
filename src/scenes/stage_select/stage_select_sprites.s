@@ -52,7 +52,7 @@
     .byte $A2, $4A, $02, $25
     .byte $A5, $4B, $02, $31
 ;magma
-    .byte $9F, $4C, $02, $7C
+    ;.byte $9F, $4C, $02, $7C
     .byte $A7, $4D, $02, $7C
     .byte $AF, $50, $02, $7C
     .byte $A7, $4E, $02, $70

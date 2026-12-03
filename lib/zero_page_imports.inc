@@ -17,6 +17,8 @@
 
 .importzp metatiles_ptr, map_ptr
 
+.importzp transitionRequested
+
 .importzp pointer0
 .importzp pointer1
 .importzp pointer2
