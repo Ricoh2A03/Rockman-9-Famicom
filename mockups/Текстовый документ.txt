@@ -1,0 +1,15 @@
+P  U  S  H     S  T  A  R  T
+F0 F1 F2 F3 00 F2 F4 F5 F6 F4
+
+
+
+$FE - new line command
+
+$FF - end line command
+
+button_text:
+  .byte $FE, $22, $23, $F0, $F1, $F2, $F3, $00, $F2, $F4, $F5, $F6, $F4, $FE, $22, $67
+  .byte $EA, $F1, $F4, $F4, $F8, $EC, $FF
+
+button_text:
+  .byte 
