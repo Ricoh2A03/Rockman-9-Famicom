@@ -17,6 +17,7 @@
 .exportzp metatiles_ptr, map_ptr
 
 .exportzp transitionRequested
+.exportzp transitionState
 
 .exportzp pointer0
 .exportzp pointer1
@@ -88,6 +89,7 @@ map_ptr:
     .res 2
 
 transitionRequested: .res 1
+transitionState: .res 1
 
 pointer0:     .res 2
 pointer1:     .res 2

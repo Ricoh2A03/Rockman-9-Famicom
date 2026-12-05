@@ -46,6 +46,7 @@
 .include "../lib/wram_imports.inc"
 .include "../lib/mmc3_imports.inc"
 .include "scenes/scenes.inc"
+.include "scene_handler.inc"
 
 
 .import famistudio_init
@@ -237,6 +238,7 @@ SCENE_BANK_TABLE:
         LDA #TITLE_SCENE ; title scene for tests
         STA currentScene
         JSR LoadScene
+        JSR InitScene
 
         ; Set Music
         LDX #<music_data_menus
@@ -287,6 +289,12 @@ SCENE_BANK_TABLE:
         JMP @waste_time
 
     @update_scene:
+        ; Check if scene is still loading
+        ; If yes, skip updating
+        LDA transitionState
+        CMP #$02
+        BEQ @update_sound
+
         JSR ReadController
         JSR UpdateScene
 
@@ -573,8 +581,6 @@ IRQ_UPDATE_TABLE:
     .byte $FF, $FF
     .word TitleSplits-1
 
-
-.include "scene_handler.s"
 
 
 .segment "CHR_ROM"

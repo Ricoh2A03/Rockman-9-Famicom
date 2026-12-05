@@ -1,6 +1,7 @@
 ;=================================
 ; Includes
-
+;.include "../../scene_handler.inc"
+.import RequestSceneTransition
 
 ;=================================
 ; Constants
@@ -502,9 +503,6 @@ var_title_art_scroll = $040A
     JMP @done
 
     @setup_fade_out:
-    LDA #$00 ; Fade out
-    LDX #MAIN_MENU_SCENE ; Menu scene
-    JSR RequestSceneTransition
 
     ;JSR InitFade
     ;LDA #$01
@@ -513,6 +511,10 @@ var_title_art_scroll = $040A
     ;JMP @done
 
     @goto_menu_scene:
+    LDA #$00 ; Fade out
+    LDX #MAIN_MENU_SCENE ; Menu scene
+    JSR RequestSceneTransition
+
     ;LDA #$02
     ;STA IRQ_DISABLE
     ;STA currentScene

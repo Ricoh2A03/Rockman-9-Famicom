@@ -198,10 +198,10 @@ PALETTE     = $3F00
 
     LDA fadeState
     BNE @done
-    ; Load new scene if it's a valid ID
-    LDA sceneToLoad
-    CMP #$FF
-    BNE @load_new_scene
+    ;; Load new scene if it's a valid ID
+    ;LDA sceneToLoad
+    ;CMP #$FF
+    ;BNE @load_new_scene
 
     RTS
 
@@ -209,7 +209,7 @@ PALETTE     = $3F00
     ;STA currentScene
     ;JSR LoadScene
 
-    RTS
+    ;RTS
 
     @fade_in:
     LDA fadeState
@@ -461,7 +461,7 @@ PALETTE     = $3F00
     DEC buffer_load_state
     BNE @done
 
-    JSR InitScene
+    ;JSR InitScene
 
     LDA PPU_MASK_FLAGS
     EOR #%00011000

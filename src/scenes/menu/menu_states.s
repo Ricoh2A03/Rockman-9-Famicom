@@ -179,9 +179,9 @@ MAIN_MENU_ACTIONS:
 
 
 .proc StateGoToStageSelect
-    LDA #$00
-    LDX #STAGE_SELECT_SCENE
-    JSR InitFade
+    LDA #$00 ; Fade out
+    LDX #$04 ; Stage select
+    JSR RequestSceneTransition
 
     RTS
 .endproc
@@ -189,9 +189,9 @@ MAIN_MENU_ACTIONS:
 
 
 .proc StateGoToTitle
-    LDA #$00
-    LDX #TITLE_SCENE
-    JSR InitFade
+    LDA #$00 ; Fade out
+    LDX #TITLE_SCENE ; Title
+    JSR RequestSceneTransition
 
     JSR famistudio_music_stop
 

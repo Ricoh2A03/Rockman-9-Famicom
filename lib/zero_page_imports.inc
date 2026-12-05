@@ -14,10 +14,10 @@
 .importzp PPU_CONTROL_FLAGS, PPU_MASK_FLAGS
 
 ; Pointers
-
 .importzp metatiles_ptr, map_ptr
 
 .importzp transitionRequested
+.importzp transitionState
 
 .importzp pointer0
 .importzp pointer1
