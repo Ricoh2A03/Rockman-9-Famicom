@@ -23,6 +23,7 @@ PALETTE      = $3F00
 .import DrawNametableFromBuffer
 .import DrawNametableWCommands
 .import RequestNametableClear
+.import UpdateClearNametable
 
 .import InitFade
 .import UpdateFade

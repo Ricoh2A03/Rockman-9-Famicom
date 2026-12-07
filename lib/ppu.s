@@ -140,6 +140,7 @@ PALETTE     = $3F00
 .export DrawNametableFromBuffer
 .export DrawNametableWCommands
 .export RequestNametableClear
+.export UpdateClearNametable
 
 .export InitFade
 .export UpdateFade
@@ -420,6 +421,8 @@ PALETTE     = $3F00
     STA map_ptr + 1
 
     @done:
+    LDA #$01
+    STA nametable_draw_mode
     RTS
 .endproc
 
@@ -463,6 +466,9 @@ PALETTE     = $3F00
     BNE @done
 
     ;JSR InitScene
+
+    LDA #$00
+    STA nametable_draw_mode
 
     LDA PPU_MASK_FLAGS
     EOR #%00011000
@@ -517,14 +523,30 @@ PALETTE     = $3F00
 .endproc
 
 
+
+; Nametable update modes
+; $00 - no operation
+; $01 - draw from buffer
+; $02 - clear whole table
 ;============================
 ; A register - fill value
 ; X register - 1st nametable address
 ; Y register - 2nd nametable address
 .proc RequestNametableClear
+    ; Only if no other request is active
+    STA param0
+    LDA nametable_draw_mode
+    BEQ @cont
+    RTS
+    @cont:
+    LDA param0
     STA table_fill_value
+    STX table_buffer_hi0
+    STY table_buffer_hi1
     LDA #$00
     STA buffer_load_state
+    STA table_buffer_lo0
+    STA table_buffer_lo1
     TYA
     BMI @one_nametable
     CLC
@@ -536,14 +558,54 @@ PALETTE     = $3F00
     LDA buffer_load_state
     ADC #$08
     STA buffer_load_state
+    ; Set clear mode
+    LDA #$02
+    STA nametable_draw_mode
     RTS
 .endproc
 
 
 
 .proc UpdateClearNametable
+    LDX #$80
+    LDA PPU_STATUS
+    LDA table_buffer_hi0
+    STA PPU_ADDR
+    LDA table_buffer_lo0
+    STA PPU_ADDR
     LDA table_fill_value
-
+    @loop:
+    STA PPU_DATA
+    DEX
+    BNE @loop
+    DEC buffer_load_state
+    ; Increment address
+    CLC
+    LDA table_buffer_lo0
+    ADC #$80
+    STA table_buffer_lo0
+    LDA table_buffer_hi0
+    ADC #$00
+    STA table_buffer_hi0
+    ; Check if second nametable needs updating
+    LDA table_buffer_hi1
+    BMI @done
+    ; Check if first nametable finished updating
+    LDA buffer_load_state
+    CMP #$08
+    BNE @done
+    ; Set second nametable as target
+    LDA table_buffer_hi1
+    STA table_buffer_hi0
+    LDA table_buffer_lo1
+    STA table_buffer_lo0
+    @done:
+    LDA buffer_load_state
+    BNE @ret
+    ; Turn off drawing
+    LDA #$00
+    STA nametable_draw_mode
+    @ret:
     RTS
 .endproc
 

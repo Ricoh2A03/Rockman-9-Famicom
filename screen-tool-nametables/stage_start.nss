@@ -1,13 +1,13 @@
 NSTssTXT
 
 BtnTiles=1
-BtnChecker=0
+BtnChecker=1
 BtnSelTiles=0
 BtnChrBank1=1
 BtnChrBank2=0
-BtnGridAll=1
-BtnGridTile=1
-BtnGridAtr=0
+BtnGridAll=0
+BtnGridTile=0
+BtnGridAtr=1
 BtnGridBlock=0
 BtnGridScr=0
 BtnSelectedOnlyInverted=0
@@ -47,7 +47,7 @@ BtnPPuMaskB=0
 BtnPPuMaskLinked=1
 VarTileViewTagBuf=0
 VarBgPalCur=3
-VarPalActive=2
+VarPalActive=0
 VarTileActive=58
 VarBankActive=0
 VarPPUMask=0
@@ -69,11 +69,11 @@ VarNameViewY=-1
 VarNameViewX2=0
 VarNameViewY2=-1
 VarNameSelectionL=-1
-VarNameSelectionR=23
+VarNameSelectionR=1
 VarNameSelectionT=-1
-VarNameSelectionB=22
+VarNameSelectionB=25
 VarNameCopyW=32
-VarNameCopyH=30
+VarNameCopyH=5
 VarCHRSelectionL=10
 VarCHRSelectionR=11
 VarCHRSelectionT=3
@@ -171,22 +171,22 @@ CHRUndo=ff[8]00[8]ff[3]00ff00[2]ff00[3]ff00ff[2]00ff00[2]ff00ff[3]00ff[2]00ff00[
 CHRCopy=3a001410[5]05000b08[5]17000a02[2]0a[3]e800f404[2]f404[2]10[3]14003a00[2]08[3]0b000500[2]0a02[2]0a001700[2]f404[2]f400e800[2]3a001410[5]05000b0908[3]0917000a02[5]e800f4e4c404[2]2410[3]14003a00[2]09[3]0b000500[2]02[3]0a001700[2]e4[3]f400e800[2]2202070d3d0d07061a22270d3d0d2726111038efdcb878c8d61138efdcb979c9050f3f03022200[2]250f3f03221a00[2]ecdecf78301100[2]eddecf7831d600[2]20001012011f0016002021240c00[2]160001[2]03e7ced84402[2]e604081000[2]3f2b2302000300[2]3f2b230200[4]5c786048d88000[5]1000[4]2000[2]03040900[2]1e20[3]232620[2]91d838dcfc[2]00[2]622101[6]02[2]07[2]002000[2]22[2]27[2]201f00[2]10[2]38[2]000100[2]11[2]39[2]01fe00[2]1728032b282f29301f3b033b383f3936fc3e003e[2]fe9e06fc3e003e[2]fe9e6600[2]2000103c00[2]0f092906103c00[4]0200021f00[2]f03032e0061f00[2]1020[3]21[3]200f1a10[2]19[2]1b[2]00[4]b050[2]00ff0f0301b3515bfb20[3]28301f00[2]1d1e1f1000[9]ff00[2]170fff00[5]0f102026[2]20[2]101f383026[2]203038844024[2]20242046c4e06e2e202e60ef0f00[2]0a[2]00[3]1f000a[4]00[2]80060082860600[2]ce1fb19bbf9f00[4]1f3f38352f277fc080[3]83878f00[2]fe[2]1eaef6e6fe0301[3]c1e1f1272f35383f[2]1f008f878380[3]c07fe6f6ae1efe[2]fc00f1e1c101[3]03fe00[2]1f3c30[2]2f3f7fc080838f[2]9f[2]00[2]fe1e7e3e8601fe0301e181c1f9fe3f2e20313c3f1f009f[3]8e8380c07fc61e0efe3efefc00f9e1f101c10103fe00[2]0d303b34[2]2b7fc092808b94[2]8b00[2]feff7fbfbe3efe0301060e9ebd313038333024001000848087808c82d2401e3e1e[4]3c80410181c141[2]037e00[2]1e3b271e0f0d7fc081878f[2]9e[2]00[2]1ee6fa25137cfe03e1f905f2f8190c1f24122f3318009e8c8fa7908fc77f1858783cf2eefc003d[2]bdf979f103fe00[2]1d372d372f327fc0838f9e8f808100[2]e666debe2ed6fe03f98101c1f1e13c3b35393f3e1f008387838081[2]c07f4e3ede3e5ebe7c8081c1e1c181[2]837e00[2]1f3f31235f427fc080[2]8f9fbf9f00[2]fe[2]f6fae11dfe0301[2]c9e5fee02231393c3e3f1f008f87838180[2]c07f1a362e5e3e7efc00e1c1[2]81[2]0103fe00[2]1f3b241f30287fc080849fbf809f00[2]fe3edeee7671fe0301c1e1f171fe7f28331f34331f00ff9880bf8c80c07ffe7176eede3efc00ff70f1e1c10103fe00[2]1f3f[3]3d3e7fc08087898b9f9700[2]fe[4]be1efe030131c9c5f5f93c[2]3f[4]1f0097[2]9f848683c07f3e7e[2]fe[3]fc00e9e5[2]c9f10103fe00[2]1f2e342930[2]7fc0809f[2]969e9f00[2]feb6420212[2]fe0301f9fdf9e9f932[2]283120301f009d9f97969f80c07f024a02[2]2206fc00f9b1b9f9d90103fe00[2]3e33[2]3e33[2]7fc0beb3[2]beb3[2]00[2]7c3c1c0c0400fe0301[6]002030383c3e00[2]80[6]c07f78ccc0[2]cc7800[2]79cdc1[2]cd7903fe0c[3]cc[2]7800[2]0d[3]cd[2]7903fe00[72]1f3f38352f277fc080[3]83878f00[2]fe[2]1eaef6e6fe0301[3]c1e1f1272f35383f[2]1f008f878380[3]c07fe6f6ae1efe[2]fc00f1e1c101[3]03fe00[2]3e33[2]3e33[2]7fc0beb3[2]beb3[2]00[2]7c3c1c0c0400fe0301[6]002030383c3e00[2]80[6]c07f78ccc0[2]cc7800[2]79cdc1[2]cd7903fe00[391]387c[2]7e6140[2]0603000180[3]00[4]40[2]8000[5]8000[d6]04060e0c0e[2]00010301[2]00[3]402000[5]7f0080c0ff7f[3]00[3]1030381838[2]00[2]60c04000[d5]01[2]071f00[a]7f3c80c1[3]00[3]c3772200[6]40c0f0fc00[3]80[2]00[34d5]
 
 
-NameTable=3a[2e0]3b[20]3a[20]3c[20]3d[80]
+NameTable=3a[300]3b[20]3a[20]3c[20]3d[60]
 
 
-NameCopy=3f[3c0]
+NameCopy=3b[20]3a[20]3c[20]3d[40]3f[320]
 
 
-NameUndo=3a[2e0]3b[20]3a[20]3c[20]3d[80]
+NameUndo=3a[300]3b[20]3a[20]3c[20]3d[60]
 
 
-AttrTable=00[30]a0[8]0a[8]
+AttrTable=00[30]aa[8]0a[8]
 
 
 AttrCopy=00[40]
 
 
-AttrUndo=00[30]a0[8]0a[8]
+AttrUndo=00[30]aa[8]0a[8]
 
 
 MetaSprites=ff[10000]
@@ -324,14 +324,14 @@ MetatileSet_8x8_props=00[2000]
 MetatileSet_8x8_propsUndo=00[2000]
 
 
-MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_8x8=Unlabeled,Unlabeled
-MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+MetatileSetLabels_8x8=Unlabeled,Unlabeled
+MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
 CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
@@ -496,18 +496,18 @@ Checkpoint_MetatileSet_8x8_props=00[2000]
 Checkpoint_MetatileSet_8x8_propsUndo=00[2000]
 
 
-Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
 
 Checkpoint_32_NTSC_MsprDuration=00000006[100]

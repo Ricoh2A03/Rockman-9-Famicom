@@ -103,6 +103,11 @@ SCENE_UPDATE_TABLE:
     .word UpdateMenu-1
     .word UpdateStageSelect-1
 
+NAMETABLE_UPDATE_ROUTINES:
+    .byte $FF, $FF
+    .word DrawNametableFromBuffer-1
+    .word UpdateClearNametable-1
+
 
 SCENE_TO_ID_TABLE:
     .byte $00, $02, $04, $06, $08, $0A, $0C, $0E
@@ -281,8 +286,9 @@ SCENE_BANK_TABLE:
 
         ; Check if need to buffer tiles
         @check_buffer_load:
-        LDA buffer_load_state
-        BEQ @update_scene
+        LDA nametable_draw_mode
+        CMP #$01
+        BNE @update_scene
 
         JSR BufferNametable
         JSR famistudio_update
@@ -484,10 +490,12 @@ SCENE_BANK_TABLE:
 
     @mask_and_scroll:
         ; Check if need to load nametable from buffer
-        LDA buffer_load_state
+        ;LDA buffer_load_state
+        ;BEQ @sprite_dma
+        ;JSR DrawNametableFromBuffer
+        LDA nametable_draw_mode
         BEQ @sprite_dma
-
-        JSR DrawNametableFromBuffer
+        JSR UpdateNametableVBlank
 
     @sprite_dma:
         ; Sprite DMA
@@ -569,6 +577,23 @@ SCENE_BANK_TABLE:
     LDA IRQ_UPDATE_TABLE + 1, X
     PHA
     LDA IRQ_UPDATE_TABLE, X
+    PHA
+
+    RTS
+.endproc
+
+
+
+.proc UpdateNametableVBlank
+    LDA nametable_draw_mode
+    TAX
+
+    LDA SCENE_TO_ID_TABLE, X
+    TAX
+
+    LDA NAMETABLE_UPDATE_ROUTINES + 1, X
+    PHA
+    LDA NAMETABLE_UPDATE_ROUTINES, X
     PHA
 
     RTS

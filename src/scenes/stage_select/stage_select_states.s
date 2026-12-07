@@ -201,8 +201,20 @@ var_cur_nametable = $0401
     LDX #$20
     LDY #$28
     JSR RequestNametableClear
+    INC var_scene_state
 
     @done:
+    RTS
+.endproc
+
+
+.proc StateWaitForNametableClear
+    
+    RTS
+.endproc
+
+
+.proc DrawBossBarTop
     RTS
 .endproc
 

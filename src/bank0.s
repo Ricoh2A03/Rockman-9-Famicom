@@ -104,6 +104,9 @@ map_shop_screen:
 map_stage_select:
     .include "maps/nmtbl_stage_select.s"
 
+boss_intro_bar_top:
+    .include "scenes/stage_select/nmtbl_boss_intro_bar_top.s"
+
 button_text:
     .byte $FE, $22, $03, $D7, $D8, $D9, $DA, $00, $D9, $DB, $DC, $DD, $DB, $FE, $22, $43
     .byte $DE, $D8, $DB, $DB, $DF, $E0, $FF
@@ -142,6 +145,7 @@ MENU_SCENE_STATES:
 STAGE_SELECT_STATES:
     .word StateSelectBoss-1
     .word StateWaitForFadeFinish-1
+    .word StateWaitForNametableClear-1
 
 
 
@@ -229,6 +233,9 @@ STAGE_SELECT_STATES:
     LDA #$08
     STA buffer_load_state
 
+    LDA #$01
+    STA nametable_draw_mode
+
     LDA PPU_MASK_FLAGS
     AND #%11100001
     EOR #%00000110
@@ -315,6 +322,9 @@ STAGE_SELECT_STATES:
     LDA #$08
     STA buffer_load_state
 
+    LDA #$01
+    STA nametable_draw_mode
+
     LDA PPU_MASK_FLAGS
     AND #%11100001
     EOR #%00000110
@@ -398,6 +408,9 @@ STAGE_SELECT_STATES:
     LDA #$08
     STA buffer_load_state
     STA scrollY
+
+    LDA #$01
+    STA nametable_draw_mode
 
     LDA PPU_MASK_FLAGS
     AND #%11100001
