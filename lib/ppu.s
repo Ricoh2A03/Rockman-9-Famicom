@@ -139,6 +139,7 @@ PALETTE     = $3F00
 .export BufferNametable
 .export DrawNametableFromBuffer
 .export DrawNametableWCommands
+.export RequestNametableClear
 
 .export InitFade
 .export UpdateFade
@@ -430,9 +431,9 @@ PALETTE     = $3F00
 
     ; Prepare PPU address
     LDA PPU_STATUS
-    LDA table_buffer_hi
+    LDA table_buffer_hi0
     STA PPU_ADDR
-    LDA table_buffer_lo
+    LDA table_buffer_lo0
     STA PPU_ADDR
 
     @loop:
@@ -445,15 +446,15 @@ PALETTE     = $3F00
 
     ; Inc buffer address
     CLC
-    LDA table_buffer_lo
+    LDA table_buffer_lo0
     ADC #$80
-    STA table_buffer_lo
+    STA table_buffer_lo0
     BCC @check_if_loaded
 
     ; Handle rollover
     LDA #$00
-    ADC table_buffer_hi
-    STA table_buffer_hi
+    ADC table_buffer_hi0
+    STA table_buffer_hi0
 
     ; Turn on rendering
     ; when finished loading
@@ -498,11 +499,11 @@ PALETTE     = $3F00
     INX
     LDA PPU_STATUS
     LDA metatile_id_buffer, X
-    STA table_buffer_hi
+    STA table_buffer_hi0
     STA PPU_ADDR
     INX
     LDA metatile_id_buffer, X
-    STA table_buffer_lo
+    STA table_buffer_lo0
     STA PPU_ADDR
     INX
 
@@ -512,6 +513,29 @@ PALETTE     = $3F00
     LDA #$00
     STA metatile_id_buffer
 
+    RTS
+.endproc
+
+
+;============================
+; A register - fill value
+; X register - 1st nametable address
+; Y register - 2nd nametable address
+.proc RequestNametableClear
+    STA table_fill_value
+    LDA #$00
+    STA buffer_load_state
+    TYA
+    BMI @one_nametable
+    CLC
+    LDA #$00
+    ADC #$08
+    STA buffer_load_state
+    @one_nametable:
+    CLC
+    LDA buffer_load_state
+    ADC #$08
+    STA buffer_load_state
     RTS
 .endproc
 

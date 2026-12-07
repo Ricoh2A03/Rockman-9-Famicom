@@ -194,8 +194,13 @@ var_cur_nametable = $0401
     LDA #$01
     STA NAMETABLE_ARR
 
+    LDA buffer_load_state
+    BNE @done
     ; Clear nametable
-    
+    LDA #$3A
+    LDX #$20
+    LDY #$28
+    JSR RequestNametableClear
 
     @done:
     RTS
@@ -542,4 +547,3 @@ var_cur_nametable = $0401
     @done:
     RTS
 .endproc
-

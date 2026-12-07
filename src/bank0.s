@@ -222,9 +222,9 @@ STAGE_SELECT_STATES:
 
     ; Set target nametable for updates
     LDA #$20
-    STA table_buffer_hi
+    STA table_buffer_hi0
     LDA #$00
-    STA table_buffer_lo
+    STA table_buffer_lo0
 
     LDA #$08
     STA buffer_load_state
@@ -303,9 +303,9 @@ STAGE_SELECT_STATES:
 
     ; Set target nametable for updates
     LDA #$20
-    STA table_buffer_hi
+    STA table_buffer_hi0
     LDA #$00
-    STA table_buffer_lo
+    STA table_buffer_lo0
 
     STA scrollX
     STA scrollY
@@ -387,9 +387,9 @@ STAGE_SELECT_STATES:
 
     ; Set target nametable for updates
     LDA #$20
-    STA table_buffer_hi
+    STA table_buffer_hi0
     LDA #$00
-    STA table_buffer_lo
+    STA table_buffer_lo0
 
     STA scrollX
     STA screenX
