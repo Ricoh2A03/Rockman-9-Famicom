@@ -33,7 +33,7 @@
 ;
 ;
 .segment "CODE"
-.include "mus/music_final.s"
+.include "mus/music_menus.s"
 .include "mus/sfx.s"
 
 
@@ -114,7 +114,7 @@ SCENE_TO_ID_TABLE:
     .byte $10, $12, $14, $16, $18, $1A, $1C, $1E
 
 SCENE_BANK_TABLE:
-    .byte $00, $00, $00, $00, $00
+    .byte $00, $00, $00, $00, $01, $02
 
 
 
@@ -489,10 +489,6 @@ SCENE_BANK_TABLE:
         JSR DrawNametableWCommands
 
     @mask_and_scroll:
-        ; Check if need to load nametable from buffer
-        ;LDA buffer_load_state
-        ;BEQ @sprite_dma
-        ;JSR DrawNametableFromBuffer
         LDA nametable_draw_mode
         BEQ @sprite_dma
         JSR UpdateNametableVBlank

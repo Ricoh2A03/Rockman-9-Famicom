@@ -1,7 +1,6 @@
 ;=================================
 ; Includes
 
-
 ;=================================
 ; Constants
 cursor_pos_x:
@@ -102,6 +101,12 @@ spr_home_arrow3:
 pal_selected_flash:
     .byte $0F, $20
 
+pal_bg_stage_start:
+    .byte $0F, $11, $21, $20
+    .byte $0F, $02, $21, $20
+    .byte $0F, $02, $21, $20
+    .byte $0F, $02, $21, $20
+
 CUR0_Y = $0200
 CUR0_X = $0203
 
@@ -123,6 +128,8 @@ DELAY_BEFORE_TRANSITION = $40
 
 ;=================================
 ; Variables
+var_scene_state = $0400
+
 var_curX = $0401
 var_curY = $0402
 var_cur_state = $0403
@@ -198,8 +205,8 @@ var_cur_nametable = $0401
     BNE @done
     ; Clear nametable
     LDA #$3A
-    LDX #$20
-    LDY #$28
+    LDX #$28
+    LDY #$FF
     JSR RequestNametableClear
     INC var_scene_state
 
@@ -209,12 +216,103 @@ var_cur_nametable = $0401
 
 
 .proc StateWaitForNametableClear
-    
+    LDA nametable_draw_mode
+    BNE @done
+
+    ; Switch to menu GFX bank
+    LDA #$01
+    STA A12_inv
+
+    LDA #$82
+    STA BANK_SELECT
+    LDA #$08
+    STA BANK_DATA
+
+    LDA #$83
+    STA BANK_SELECT
+    LDA #$1F
+    STA BANK_DATA
+
+    LDA #$84
+    STA BANK_SELECT
+    LDA #$1F
+    STA BANK_DATA
+
+    LDA #$85
+    STA BANK_SELECT
+    LDA #$0E
+    STA BANK_DATA
+
+    INC var_scene_state
+
+    @done:
     RTS
 .endproc
 
 
-.proc DrawBossBarTop
+.proc DrawBossIntro
+    JSR ClearSprites
+
+    ; Set pointer to map data
+    LDA #<map_boss_intro
+    STA map_ptr
+    LDA #>map_boss_intro
+    STA map_ptr + 1
+
+    ; Set target nametable for updates
+    LDA #$20
+    STA table_buffer_hi0
+    LDA #$00
+    STA table_buffer_lo0
+
+    LDA #$08
+    STA buffer_load_state
+
+    LDA #$01
+    STA nametable_draw_mode
+
+    JSR BufferNametable
+
+    LDA PPU_MASK_FLAGS
+    AND #%11100001
+    EOR #%00000110
+    STA PPU_MASK_FLAGS
+
+    ; new state
+    INC var_scene_state
+
+    RTS
+.endproc
+
+
+.proc WaitMapLoaded
+    ; Load palette for fade in
+    LDX #$00
+    LDY #$10
+    @loop:
+    LDA pal_bg_stage_start, X
+    STA tar_palBG, X
+    INX
+    DEY
+    BNE @loop
+
+    LDA #$01
+    JSR InitFade
+
+    LDA #$03
+    JSR famistudio_music_play
+
+    LDA #$00
+    STA scrollX
+    STA scrollY
+
+    INC var_scene_state
+
+    RTS
+.endproc
+
+
+.proc WaitForFadeIn
     RTS
 .endproc
 

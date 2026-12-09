@@ -1,6 +1,5 @@
 .segment "BANK0"
 
-
 .include "../lib/zero_page_imports.inc"
 .include "../lib/ram_imports.inc"
 .include "../lib/wram_imports.inc"
@@ -26,10 +25,6 @@
 .export InitMenu
 .export UpdateMenu
 
-.export LoadStageSelect
-.export InitStageSelect
-.export UpdateStageSelect
-
 .export TitleSplits
 
 ; Constants
@@ -46,7 +41,6 @@ FRAMES_TEXT_HIDDEN = $2E
 
 ; Palettes
 .include "scenes/title/title_palettes.s"
-.include "scenes/stage_select/stage_select_palettes.s"
 
 pal_bg_menu_final:
     .byte $0F, $11, $21, $20
@@ -88,9 +82,6 @@ title_rock_sprite_offsets:
     .byte $A6, $AE, $B6, $BE
     .byte $C6, $CE, $D6
 
-sprites_stage_select:
-    .include "scenes/stage_select/stage_select_sprites.s"
-
 
 map_title_screen:
     .include "maps/nmtbl_title.s"
@@ -100,12 +91,6 @@ map_menu_screen_main:
 
 map_shop_screen:
     .include "maps/nmtbl_shop.s"
-
-map_stage_select:
-    .include "maps/nmtbl_stage_select.s"
-
-boss_intro_bar_top:
-    .include "scenes/stage_select/nmtbl_boss_intro_bar_top.s"
 
 button_text:
     .byte $FE, $22, $03, $D7, $D8, $D9, $DA, $00, $D9, $DB, $DC, $DD, $DB, $FE, $22, $43
@@ -142,17 +127,9 @@ TITLE_SCENE_STATES:
 MENU_SCENE_STATES:
     .word StateMenuMain-1
 
-STAGE_SELECT_STATES:
-    .word StateSelectBoss-1
-    .word StateWaitForFadeFinish-1
-    .word StateWaitForNametableClear-1
-
-
 
 .include "scenes/title/title_states.s"
 .include "scenes/menu/menu_states.s"
-.include "scenes/stage_select/stage_select_states.s"
-
 
 
 .proc LoadTitleScreen
@@ -335,147 +312,6 @@ STAGE_SELECT_STATES:
 
 
 
-.proc LoadStageSelect
-    ; Set mirroring
-    LDA #$00
-    STA NAMETABLE_ARR
-
-    STA A12_inv
-
-    ; Switch to stage select GFX bank
-    STA BANK_SELECT
-    LDA #$0A
-    STA BANK_DATA
-
-    LDA #$01
-    STA BANK_SELECT
-    LDA #$0C
-    STA BANK_DATA
-
-    ; Sprites
-    LDA #$02
-    STA BANK_SELECT
-    LDA #$04
-    STA BANK_DATA
-
-    LDA #$03
-    STA BANK_SELECT
-    LDA #$05
-    STA BANK_DATA
-
-    ; Clear Sprites
-    JSR ClearSprites
-
-    ; Set sprites
-    LDY #$E3
-    LDX #$00
-    @loop:
-    LDA sprites_stage_select, X
-    STA $0210, X
-    INX
-    DEY
-    BNE @loop
-
-    ; Set cursor sprites
-    LDY #$10
-    LDX #$00
-    @cur_loop:
-    LDA spr_stage_select_cursor_initial, X
-    STA $0200, X
-    INX
-    DEY
-    BNE @cur_loop
-
-    ; Set pointer1 to menu map
-    LDA #<map_stage_select
-    STA map_ptr
-    LDA #>map_stage_select
-    STA map_ptr + 1
-
-    ; Buffer first 4 rows
-    ;JSR BufferNametable
-
-    ; Set target nametable for updates
-    LDA #$20
-    STA table_buffer_hi0
-    LDA #$00
-    STA table_buffer_lo0
-
-    STA scrollX
-    STA screenX
-    STA screenY
-
-    LDA #$08
-    STA buffer_load_state
-    STA scrollY
-
-    LDA #$01
-    STA nametable_draw_mode
-
-    LDA PPU_MASK_FLAGS
-    AND #%11100001
-    EOR #%00000110
-    STA PPU_MASK_FLAGS
-
-    RTS
-.endproc
-
-
-
-.proc InitStageSelect
-    ; Play stage select theme
-    LDA #$02
-    JSR famistudio_music_play
-
-    ; Init vars
-    LDA #$01
-    STA var_curX
-    STA var_curY
-    STA var_cur_state
-    LDA #FLASH_DELAY
-    STA var_cur_timer
-    STA var_arrow_timer
-    LDA #$04
-    STA var_selection_id
-    LDA #$00
-    STA var_arrow_frame
-    STA var_stage_selected_flash
-    STA var_stage_select_flash_timer
-    STA var_stage_select_flash_state
-
-    ; Setup fade in BG
-    LDX #$00
-    @bg_pal_loop:
-    LDA pal_bg_stage_select, X
-    STA tar_palBG, X
-    INX
-    CPX #$10
-    BNE @bg_pal_loop
-
-    ; Setup fade in SPR
-    LDX #$00
-    @spr_pal_loop:
-    LDA pal_spr_stage_select, X
-    STA tar_palSPR, X
-    INX
-    CPX #$10
-    BNE @spr_pal_loop
-
-    LDA #$01
-    JSR InitFade
-
-    RTS
-.endproc
-
-
-
-.proc UpdateStageSelect
-    JSR StageSelectStateMachine
-    RTS
-.endproc
-
-
-
 .proc InitMenu
     ; Play menu theme
     LDA #$01
@@ -638,22 +474,6 @@ STAGE_SELECT_STATES:
     LDA TITLE_SCENE_STATES + 1, X
     PHA
     LDA TITLE_SCENE_STATES, X
-    PHA
-
-    RTS
-.endproc
-
-
-
-.proc StageSelectStateMachine
-    LDA var_scene_state
-    TAX
-    LDA SCENE_TO_ID_TABLE, X
-    TAX
-
-    LDA STAGE_SELECT_STATES + 1, X
-    PHA
-    LDA STAGE_SELECT_STATES, X
     PHA
 
     RTS
