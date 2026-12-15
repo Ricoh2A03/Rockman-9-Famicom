@@ -350,6 +350,10 @@ MENU_SCENE_STATES:
     CPX #$10
     BNE @spr_pal_loop
 
+    ; IRQ routine ID
+    LDA #$00
+    STA IRQ_id
+
     ;LDA #$01
     ;JSR InitFade
 

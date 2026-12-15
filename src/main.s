@@ -73,8 +73,12 @@
 .import InitStageSelect
 .import UpdateStageSelect
 
-.import TitleSplits
+.import LoadStage
+.import InitStage
+.import UpdateStage
 
+.import TitleSplits
+.import BossIntroSplit
 
 .export InitScene
 .export LoadScene
@@ -88,6 +92,7 @@ SCENE_LOAD_TABLE:
     .word LoadTitleScreen-1
     .word LoadMenuScreen-1
     .word LoadStageSelect-1
+    .word LoadStage-1
 
 SCENE_INIT_TABLE:
     .byte $FF, $FF
@@ -95,6 +100,7 @@ SCENE_INIT_TABLE:
     .word InitTitle-1
     .word InitMenu-1
     .word InitStageSelect-1
+    .word InitStage-1
 
 SCENE_UPDATE_TABLE:
     .byte $FF, $FF
@@ -102,6 +108,7 @@ SCENE_UPDATE_TABLE:
     .word UpdateTitle-1
     .word UpdateMenu-1
     .word UpdateStageSelect-1
+    .word UpdateStage-1
 
 NAMETABLE_UPDATE_ROUTINES:
     .byte $FF, $FF
@@ -265,7 +272,6 @@ SCENE_BANK_TABLE:
 
 
 .proc main
-
     @main_loop:
         LDA #$00
         STA NMIFlag
@@ -507,9 +513,16 @@ SCENE_BANK_TABLE:
         LDA #$00
         STA PPU_ADDR
 
+        ; Nametable X
         LDA PPU_CONTROL_FLAGS
         AND #%11111110       ; очистить бит 0
         ORA screenX          ; записать туда 0 или 1
+        STA PPU_CONTROL_FLAGS
+
+        ; Nametable Y
+        ;LDA PPU_CONTROL_FLAGS
+        AND #%11111101
+        ORA screenY
         STA PPU_CONTROL_FLAGS
 
         @set_ppu_ctrl:
@@ -564,7 +577,7 @@ SCENE_BANK_TABLE:
 
 
 .proc IRQ_Update
-    LDA currentScene
+    LDA IRQ_id
     TAX
 
     LDA SCENE_TO_ID_TABLE, X
@@ -598,9 +611,8 @@ SCENE_BANK_TABLE:
 
 
 IRQ_UPDATE_TABLE:
-    .byte $FF, $FF
-    .byte $FF, $FF
     .word TitleSplits-1
+    .word BossIntroSplit-1
 
 
 
@@ -611,3 +623,4 @@ IRQ_UPDATE_TABLE:
     .incbin "../bin/stage_select_bg.chr"
     .incbin "../bin/font.chr"
     .incbin "../bin/shop.chr"
+    .incbin "../bin/tileset_concrete.chr"

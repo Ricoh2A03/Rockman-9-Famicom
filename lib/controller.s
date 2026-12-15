@@ -16,6 +16,7 @@
 .include "zero_page_imports.inc"
 
 .export InputJustPressed
+.export InputIsPressed
 .export ReadController
 
 
@@ -48,10 +49,25 @@
     BNE @no_match
 
     LDA #$01
-    JMP @done
+;    JMP @done
+    RTS
 
     @no_match:
     LDA #$00
     @done:
+    RTS
+.endproc
+
+
+.proc InputIsPressed
+    LDA joypad1
+    AND param0
+    BEQ @not_pressed
+
+    LDA #$01
+    RTS
+
+    @not_pressed:
+    LDA #$00
     RTS
 .endproc

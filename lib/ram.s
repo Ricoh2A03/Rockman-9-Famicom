@@ -4,9 +4,6 @@
 .export NametableAddress, AttrTableAddress
 .export NMIFlag, isDrawing, frameFinished
 
-.export playerX, playerY, playerXSpeed, playerYSpeed, playerXFrac, playerYFrac
-.export playerDir, playerAnim, playerAnimTimer
-
 .export screenX, scrollX, scrollY, screenY
 
 .export currentScene, currentStage, sceneToLoad
@@ -24,25 +21,6 @@ NMIFlag:
 isDrawing:
     .res 1
 frameFinished:
-    .res 1
-
-playerX:
-    .res 1
-playerY:
-    .res 1
-playerXSpeed:
-    .res 1
-playerYSpeed:
-    .res 1
-playerXFrac:
-    .res 1
-playerYFrac:
-    .res 1
-playerDir:
-    .res 1
-playerAnim:
-    .res 1
-playerAnimTimer:
     .res 1
 
 screenX:

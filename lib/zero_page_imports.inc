@@ -46,4 +46,4 @@
 ; IRQ
 
 .importzp A12_inv
-.importzp IRQ_value, IRQ_state, IRQ_flag
+.importzp IRQ_id, IRQ_value, IRQ_state, IRQ_flag

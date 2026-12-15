@@ -21,6 +21,7 @@
 .export LoadStageSelect
 .export InitStageSelect
 .export UpdateStageSelect
+.export BossIntroSplit
 
 
 ; Palettes
@@ -44,6 +45,8 @@ STAGE_SELECT_STATES:
     .word DrawBossIntro-1
     .word WaitMapLoaded-1
     .word WaitForFadeIn-1
+    .word StarAnimationStart-1
+    .word UpdateBossIntro-1
 
 .include "scenes/stage_select/stage_select_states.s"
 
@@ -203,3 +206,37 @@ STAGE_SELECT_STATES:
 
     RTS
 .endproc
+
+
+
+.proc BossIntroSplit
+    LDA PPU_STATUS
+    LDA #$00;22
+    STA PPU_ADDR
+
+    LDA var_boss_intro_split_Y ; Y
+    STA PPU_SCROLL
+
+    ; Burn cycles
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+    NOP
+
+    LDA #$00 ; X
+    STA PPU_SCROLL
+    ; Calculate PPU addr from Y
+    LDA var_boss_intro_split_Y ;40
+    AND #$F8
+    ASL
+    ASL
+
+    STA PPU_ADDR
+
+    RTS
+.endproc
+
+
+

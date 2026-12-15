@@ -8,9 +8,17 @@ BTN_B      = %01000000
 BTN_A      = %10000000
 
 .import InputJustPressed
+.import InputIsPressed
 
 .macro BTN_JUST_PRESSED btn
     LDA #btn
     STA param0
     JSR InputJustPressed
+.endmacro
+
+
+.macro BTN_IS_PRESSED btn
+    LDA #btn
+    STA param0
+    JSR InputIsPressed
 .endmacro

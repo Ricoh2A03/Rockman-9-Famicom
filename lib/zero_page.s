@@ -37,7 +37,7 @@
 .exportzp return3
 
 .exportzp A12_inv
-.exportzp IRQ_value, IRQ_state, IRQ_flag
+.exportzp IRQ_id, IRQ_value, IRQ_state, IRQ_flag
 
 
 frameCount:
@@ -111,6 +111,8 @@ return3:      .res 1
 A12_inv:
     .res 1
 
+IRQ_id:
+    .res 1
 IRQ_value:
     .res 1
 IRQ_state:

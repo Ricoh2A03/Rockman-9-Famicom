@@ -1,5 +1,6 @@
 ;=================================
 ; Includes
+.import RequestSceneTransition
 
 ;=================================
 ; Constants
@@ -125,6 +126,10 @@ CUR_Y_MAX = $03
 FLASH_DELAY = $08
 DELAY_BEFORE_TRANSITION = $40
 
+IRQ_BOSS_INTRO = $77
+DELAY_BEFORE_STAGE_INT = $01
+DELAY_BEFORE_STAGE_FRAC = $8A
+
 
 ;=================================
 ; Variables
@@ -143,8 +148,10 @@ var_stage_select_flash_timer = $0409
 var_stage_select_flash_state = $040A
 var_delay_before_transition = $040B
 
-; Loading state
-var_cur_nametable = $0401
+; Boss intro state
+var_boss_intro_split_Y = $0401
+var_stage_transition_delay_int = $0402
+var_stage_transition_delay_frac = $0403
 
 
 ;=================================
@@ -220,25 +227,15 @@ var_cur_nametable = $0401
     BNE @done
 
     ; Switch to menu GFX bank
-    LDA #$01
+    LDA #$00
     STA A12_inv
 
-    LDA #$82
+    LDA #$00
     STA BANK_SELECT
     LDA #$08
     STA BANK_DATA
 
-    LDA #$83
-    STA BANK_SELECT
-    LDA #$1F
-    STA BANK_DATA
-
-    LDA #$84
-    STA BANK_SELECT
-    LDA #$1F
-    STA BANK_DATA
-
-    LDA #$85
+    LDA #$01
     STA BANK_SELECT
     LDA #$0E
     STA BANK_DATA
@@ -286,6 +283,15 @@ var_cur_nametable = $0401
 
 
 .proc WaitMapLoaded
+    LDA #IRQ_BOSS_INTRO
+
+    STA IRQ_LATCH
+    STA IRQ_RELOAD
+    STA IRQ_ENABLE
+
+    LDA #$01
+    STA IRQ_id
+
     ; Load palette for fade in
     LDX #$00
     LDY #$10
@@ -303,8 +309,15 @@ var_cur_nametable = $0401
     JSR famistudio_music_play
 
     LDA #$00
+    STA screenX
     STA scrollX
+    LDA #$D8
     STA scrollY
+    LDA #$02
+    STA screenY
+
+    LDA #$90
+    STA var_boss_intro_split_Y
 
     INC var_scene_state
 
@@ -313,6 +326,97 @@ var_cur_nametable = $0401
 
 
 .proc WaitForFadeIn
+    LDA #IRQ_BOSS_INTRO
+
+    STA IRQ_LATCH
+    STA IRQ_RELOAD
+    STA IRQ_ENABLE
+
+    ; Wait for fade to finish
+    LDA fadeState
+    BNE @done
+
+    ; Start bar animation
+    INC scrollY
+    DEC var_boss_intro_split_Y
+    LDA scrollY
+    CMP #$EF
+    BNE @done
+
+    ; Star animation state
+    INC var_scene_state
+
+    ;BTN_IS_PRESSED BTN_DOWN
+    ;BEQ @check_up
+    ;
+    ;DEC scrollY;var_boss_intro_split_Y
+    ;INC var_boss_intro_split_Y
+    ;RTS
+    ;
+    ; @check_up:
+    ;BTN_IS_PRESSED BTN_UP
+    ;BEQ @done
+    ;
+    ;INC scrollY;var_boss_intro_split_Y
+    ;DEC var_boss_intro_split_Y
+
+    @done:
+    RTS
+.endproc
+
+
+.proc StarAnimationStart
+    LDA #IRQ_BOSS_INTRO
+
+    STA IRQ_LATCH
+    STA IRQ_RELOAD
+    STA IRQ_ENABLE
+
+    ;LDA #$00
+    ;STA scrollX
+    ;STA screenY
+    ;STA scrollY
+
+    ; Set stars
+    LDX #$00
+    LDY #$94
+    @loop:
+    LDA boss_intro_stars, X
+    STA $0200, X
+    INX
+    DEY
+    BNE @loop
+
+    ; Start transition timer
+    LDA #DELAY_BEFORE_STAGE_INT
+    STA var_stage_transition_delay_int
+    LDA #DELAY_BEFORE_STAGE_FRAC
+    STA var_stage_transition_delay_frac
+
+    ; New state
+    INC var_scene_state
+
+    RTS
+.endproc
+
+
+.proc UpdateBossIntro
+    SEC
+    LDA var_stage_transition_delay_frac
+    SBC #$01
+    STA var_stage_transition_delay_frac
+    LDA var_stage_transition_delay_int
+    SBC #$00
+    STA var_stage_transition_delay_int
+    BCS @done
+
+    ;LDA #$00
+    ;JSR InitFade
+    LDA #$00 ; Fade out
+    LDX #$05 ; Goto stage
+    JSR RequestSceneTransition
+
+    @done:
     RTS
 .endproc
 
