@@ -232,12 +232,12 @@ var_stage_transition_delay_frac = $0403
 
     LDA #$00
     STA BANK_SELECT
-    LDA #$08
+    LDA #$04
     STA BANK_DATA
 
     LDA #$01
     STA BANK_SELECT
-    LDA #$0E
+    LDA #$7E
     STA BANK_DATA
 
     INC var_scene_state

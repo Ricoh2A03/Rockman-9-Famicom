@@ -6,7 +6,7 @@ BtnSelTiles=0
 BtnChrBank1=1
 BtnChrBank2=0
 BtnGridAll=0
-BtnGridTile=1
+BtnGridTile=0
 BtnGridAtr=1
 BtnGridBlock=0
 BtnGridScr=0
@@ -131,7 +131,7 @@ propertyCHRlabel7=global condition
 
 
 
-MetaSpriteBankName=intro_0_wily
+MetaSpriteBankName=intro_2_lab
 MetaspritePlayBackCursor=0
 
 
@@ -177,7 +177,7 @@ NameTable=848504[a]8687ff[2]8804[2]8904898a04[2]8b04[2]8c8dff8e04898a04[2]8f9091
 NameCopy=8687ff[2]8c8dff8e00[10]5152535400[19]55565758595a00[3]0102030405060708090a0b0c0d0e0f1011121314005b5c5d5e5f600015161718191a1b1c1d1e1f20212223242526272820290061620063646500[2]2a2b2c2d2e2f303132333435363738393a3b3c3d3e00666768696a6b00[2]3f404142434445464748494a4b4c4d00[6]6c6d6e6f
 
 
-NameUndo=848504[a]8687ff[2]8804[2]8904898a04[2]8b04[2]8c8dff8e04898a04[2]8f909192939495ff[2]969704[4]009800[4]ff[2]00[4]048b04[2]00[9]04[2]00[f]0400[2c]ff[2]00[8]ff[2]00[2]ff00ff00[a]ff[4]00[6]
+NameUndo=848504[a]8687ff[2]8804[2]8904898a04[2]8b04[2]8c8dff8e04898a04[2]8f909192939495ff[2]969704[4]009800[5]ff00[4]048b04[2]00[9]04[2]00[f]0400[2c]ff[2]00[8]ff[2]00[2]ff00ff00[a]ff[4]00[6]
 
 
 AttrTable=00a02000[9]
@@ -324,14 +324,14 @@ MetatileSet_8x8_props=00[2000]
 MetatileSet_8x8_propsUndo=00[2000]
 
 
-MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_8x8=Unlabeled,Unlabeled
-MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+MetatileSetLabels_8x8=Unlabeled,Unlabeled
+MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
 CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
@@ -496,18 +496,18 @@ Checkpoint_MetatileSet_8x8_props=00[2000]
 Checkpoint_MetatileSet_8x8_propsUndo=00[2000]
 
 
-Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
 
 Checkpoint_32_NTSC_MsprDuration=00000006[100]

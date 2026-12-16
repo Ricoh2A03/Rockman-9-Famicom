@@ -31,7 +31,12 @@
 
     LDA #$00
     STA BANK_SELECT
-    LDA #$14
+    LDA #$0E
+    STA BANK_DATA
+
+    LDA #$01
+    STA BANK_SELECT
+    LDA #$10
     STA BANK_DATA
 
     RTS

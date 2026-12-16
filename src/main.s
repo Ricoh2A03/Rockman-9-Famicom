@@ -616,11 +616,15 @@ IRQ_UPDATE_TABLE:
 
 
 
-.segment "CHR_ROM"
+.segment "CHR_BG"
     .incbin "../bin/title_bg.chr"
-    .incbin "../bin/title_sprites.chr"
     .incbin "../bin/menu_bg.chr"
     .incbin "../bin/stage_select_bg.chr"
-    .incbin "../bin/font.chr"
     .incbin "../bin/shop.chr"
     .incbin "../bin/tileset_concrete.chr"
+
+.segment "CHR_FONT"
+    .incbin "../bin/font.chr"
+
+.segment "CHR_SPR"
+    .incbin "../bin/title_sprites.chr"

@@ -5,14 +5,14 @@ BtnChecker=0
 BtnSelTiles=0
 BtnChrBank1=1
 BtnChrBank2=0
-BtnGridAll=1
-BtnGridTile=1
-BtnGridAtr=0
+BtnGridAll=0
+BtnGridTile=0
+BtnGridAtr=1
 BtnGridBlock=0
 BtnGridScr=0
 BtnSelectedOnlyInverted=0
 BtnSolidityMask=0
-BtnPal=0
+BtnPal=1
 BtnTypeIn=0
 BtnFrameAll=0
 BtnFrameSelected=0
@@ -46,8 +46,8 @@ BtnPPuMaskA=0
 BtnPPuMaskB=0
 BtnPPuMaskLinked=1
 VarTileViewTagBuf=0
-VarBgPalCur=0
-VarPalActive=2
+VarBgPalCur=3
+VarPalActive=0
 VarTileActive=129
 VarBankActive=0
 VarPPUMask=0
@@ -165,7 +165,7 @@ PalUndo=0f1027380f0716090f1121310f0716380f1027380f0103110f3111210f1c2c380f132436
 CHRMain=00[10]ff[8]00[10]ff[18]01212377[2]7f[3]01212373[5]00[2]9092babf[3]00[2]8082[2]87[3]003c7e7a[2]663c00[2]421820[2]004200[2]3aba[4]00[2]ba00ba[2]00[2]ba007efff7[2]00ff00[4]f700f708ff00[2]3e003e[3]003c00590059[3]00590099[2]185a[2]42[2]18435b18a120b9003c[4]003c[3]52[4]427a52[2]f6[2]c0de[2]c0f6[2]f800[2]0c[2]00[4]04823014f7ff002004801055ff00ff7f[2]fff7[3]f3d3f7f3[2]db59180c2cd198880c4e5e5f7f2e6f7fff[2]f7[3]f0e7c99e253b75[2]f0e7c99e253b75[2]0ec461e9686ceccc00c061e9686ceccc003f7f7e6f7f[3]007f1f[2]1e0f1f[2]00ffefdfff[4]00ff302000[5]ffefdfff[4]00ff302000[5]ffbdfffeff[3]00ff00[7]ffbdfffeff[3]00ff00[7]4044[6]00fc00[6]ff[3]f3ed[2]ff[2]007f40[2]42[2]4c40ff[8]00ff00[6]ff[2]bfdfff[4]00ff682000[4]fcf8[2]c8b0[2]f8[2]02fc04[2]0c[2]3404b7[2]08b7[5]08[2]0008[5]ff[2]00ff[5]00[8]fffe00fe[5]00[8]ff890089[5]00[8]6f[2]7f7e7c7040016f[2]7f7e7c704001cc9e1e[2]0e06c2f0cc9e1e[2]0e06c2f06f7f6f7f7e7f6f001f[3]0f[2]0e1f00ff[7]00[9]ff[8]00[8]ff[8]40[8]f8[8]04[8]44[7]00[9]fff3ed[2]ff8000[2]40[2]42[2]4c7f8000ff[5]00[8]ff00[2]ff[5]00[8]ff00[2]f8c8b0[2]f800[3]04[2]0c[2]34fc00[2]b7[3]08b708b70008[3]0008000800ff[3]00ff00ff00[9]fe[3]00fe00fe00[9]89[3]0089008900[9]1cdebebc[2]1810001c1e3e3c[2]181000f1f97939180800[2]f0f87838180800[3]ff[4]00[4]ff[7]00ff[4]05[2]1500fa[5]e2ea00[3]ff[4]00ff[3]00[5]151d05fa[4]00eafa[2]00[5]80[2]bcb6[3]bc8000[2]3c36[3]3d0300[3]b1c1c3d30700[2]07bffff3[2]c700fc[2]ff[2]fe[2]fc00fcfef8[2]f1f0e000[b]80c0e0f07800[8]3c[2]2e[2]2f27[3]00[8]1f[2]0f[2]07[2]038300[8]c0[2]e0[2]f0[2]f8[2]00[8]1f[2]0f[2]07[2]03[2]00[8]80[2]c0[2]e0[2]f0[2]00[8]04[8]06[2]3f7d[2]797b[2]00[3]02[2]0604[4]0e9fff[4]00[8]2e[2]7fff[5]00[8]12[3]52d2[4]00[8]06[2]3f7f[5]00[8]12[3]52d2[4]00[8]80[8]0307[2]0e[5]070f1f[2]3f[2]7fff870f1f[2]3f[2]7ffefcf8[2]f0[2]e0[2]c0e0c0[2]80[2]00[b]3c1c1e0e[5]00[8]23[3]21[3]20[2]00[8]81c1c0[2]e0[2]f0[2]00[8]fc[2]fe[2]7f[2]3f[2]00[8]01[2]00[4]80[2]00[8]f8[2]fc[2]7e[2]3f[2]00[8]04[8]73487b797d[3]790c37040602[3]06ffbf4bf4ff[4]0040b40b00[4]ff[3]bf4bf4ff[2]00[3]40b40b00[2]d2[5]9266da00[5]4090007f[8]00[8]d2[8]00[8]8081[2]8387[2]8f[2]0e0f[3]07[2]0f[2]ff[8]fe[2]fcff[5]c0[2]80ff[5]00[3]ff[5]00[3]f0[2]fc[2]f80e[3]fe[2]e0[2]c0007c7d027d00[4]7d7f7d00[2]03[2]003ebe40be00[4]befebe00[2]c0[2]fe80a0808e88[2]00[9]fe828a82f212[2]00[c]01[2]03[2]060001[2]03[2]07[2]0e00[5]80[2]c000[3]80[2]c0[2]e07b[2]7f7b7f7b7f[2]04[2]0004000400[2]ff[8]00[8]7b[6]79[2]04[6]06[2]d2[8]00[8]7f[4]4b747f[2]00[4]340b00[2]d2[5]9266da00[5]4090008f83[2]8098[2]80ff0f00[3]1000[3]ff[3]00[4]ff[2]00[2]1f0700[3]ff[3]00[4]ff[2]00[2]fffc00[3]f8f0[2]0003[2]00ffc000[3]0200[4]ff807800ff807800ff[2]8000ff[2]8000ff011e00ff011e00ff[2]0100ff[2]01f888[2]8ea080fe00[9]1e12[2]f28a82fe00[9]0409030803000f1f0c1c013801000103402080208000e0f06070003800[3]807f[4]6b60[2]4000[8]ffbf0b40b40b00[a]ff[3]bf0b40b00800[8]d2[5]92060200[8]7f[4]7b3100[a]d2[4]521200[a]7f3f[3]9d8cc8c0fdff[3]7f[2]3f[2]fe[2]f674[3]3039cf[2]ef[2]ff[3]f6e0f1[2]fb[2]7f[3]1f8e[2]c4e5e9f9fd999dcdcf[3]ef[2]767232383d7fdf[2]bf[8]7f[8]8f88[7]f0f7[7]f010[7]07f7[7]3a[8]c4[8]88[6]8f80f7[7]f010[6]f000f7[7]073e7e3e7e[2]3e[3]403e403e[2]40[3]3e[2]40[2]3e40[5]00[2]4000[1a6]1f00[8]1f[4]00[3]80180100[6]e0feff[2]00[7]1000[6]c0e000[d5]2010241f[4]1d1f0f0300[8]ff[6]dffe0400[7]f8feff[4]f7ff00[2]800020[2]10b800[3]c040c0[2]00[a8]0100[b]01030ffe3d00[7]c0797eff[2]816600[7]18ff[2]0030c0fcfd7d395fff0f0004[3]80[2]02310797b7[2]27fffcc00090[3]00[2]78fc[3]fe[4]00[a8]042080[5]41031f7f[5]3e3a34[2]3068[2]e8e0c1c3[2]c787[2]070f102c1e[3]2c00[2]e0ccde[3]cce0f01f2f0f[6]c04020[4]60e0ff[3]f0cca0400300[4]031f3c7bff[3]3fdf0f270700[5]e010[2]00[94]0100[8]01[3]3f1f0ff30c03[2]0100[4]f0fc[2]fee0[5]0080[2]0f[8]00[8]ff[8]2e[2]1e[3]5e[2]3ec0[5]80[3]87[2]070300[4]77[2]f7fbf8fcff[2]82[3]0200[2]08[2]88[3]081838f0[2]00[90]01[2]00[e]01[5]81[2]01fe[5]7e[3]80[6]00[2]0f[8]00[5]01[2]00ff[5]fe[3]3e80[2]00[5]8000[f]ff[8]00[2]10[2]00[2]20[2]f0[2]e0[4]c0[2]00[a0]41000600[3]30313e00787f[2]0f373600[3]80[3]18[2]0f000f[3]071a[2]020e3002[3]c0c4fc00c0fc[2]3cdcd800[2]f80400c0c10100[6]01[2]80008300[3]8c[2]7f007cff[2]73ad[2]00c00040[3]0080c000[2]80[4]00[3001]
 
 
-CHRUndo=00[10]ff[8]00[10]ff[18]01212377[2]7f[3]01212373[5]00[2]9092babf[3]00[2]8082[2]87[3]003c7e7a[2]663c00[2]421820[2]004200[2]3aba[4]00[2]ba00ba[2]00[2]ba007efff7[2]00ff00[4]f700f708ff00[2]3e003e[3]003c00590059[3]00590099[2]185a[2]42[2]18435b18a120b9003c[4]003c[3]52[4]427a52[2]f6[2]c0de[2]c0f6[2]f800[2]0c[2]00[4]04823014f7ff002004801055ff00ff7f[2]fff7[3]f3d3f7f3[2]db59180c2cd198880c4e5e5f7f2e6f7fff[2]f7[3]f0e7c99e253b75[2]f0e7c99e253b75[2]0ec461e9686ceccc00c061e9686ceccc003f7f7e6f7f[3]007f1f[2]1e0f1f[2]00ffefdfff[4]00ff302000[5]ffefdfff[4]00ff302000[5]ffbdfffeff[3]00ff00[7]ffbdfffeff[3]00ff00[7]4044[6]00fc00[6]ff[3]f3ed[2]ff[2]007f40[2]42[2]4c40ff[8]00ff00[6]ff[2]bfdfff[4]00ff682000[4]fcf8[2]c8b0[2]f8[2]02fc04[2]0c[2]3404b7[2]08b7[5]08[2]0008[5]ff[2]00ff[5]00[8]fffe00fe[5]00[8]ff890089[5]00[8]6f[2]7f7e7c7040016f[2]7f7e7c704001cc9e1e[2]0e06c2f0cc9e1e[2]0e06c2f06f7f6f7f7e7f6f001f[3]0f[2]0e1f00ff[7]00[9]ff[8]00[8]ff[8]40[8]f8[8]04[8]44[7]00[9]fff3ed[2]ff8000[2]40[2]42[2]4c7f8000ff[5]00[8]ff00[2]ff[5]00[8]ff00[2]f8c8b0[2]f800[3]04[2]0c[2]34fc00[2]b7[3]08b708b70008[3]0008000800ff[3]00ff00ff00[9]fe[3]00fe00fe00[9]89[3]0089008900[9]1cdebebc[2]1810001c1e3e3c[2]181000f1f97939180800[2]f0f87838180800[3]ff[4]00[4]ff[7]00ff[4]05[2]1500fa[5]e2ea00[3]ff[4]00ff[3]00[5]151d05fa[4]00eafa[2]00[5]80[2]bcb6[3]bc8000[2]3c36[3]3d0300[3]b1c1c3d30700[2]07bffff3[2]c700fc[2]ff[2]fe[2]fc00fcfef8[2]f1f0e000[b]80c0e0f07800[8]3c[2]2e[2]2f27[3]00[8]1f[2]0f[2]07[2]038300[8]c0[2]e0[2]f0[2]f8[2]00[8]1f[2]0f[2]07[2]03[2]00[8]80[2]c0[2]e0[2]f0[2]00[8]04[8]06[2]3f7d[2]797b[2]00[3]02[2]0604[4]0e9fff[4]00[8]2e[2]7fff[5]00[8]12[3]52d2[4]00[8]06[2]3f7f[5]00[8]12[3]52d2[4]00[8]80[8]0307[2]0e[5]070f1f[2]3f[2]7fff870f1f[2]3f[2]7ffefcf8[2]f0[2]e0[2]c0e0c0[2]80[2]00[b]3c1c1e0e[5]00[8]23[3]21[3]20[2]00[8]81c1c0[2]e0[2]f0[2]00[8]fc[2]fe[2]7f[2]3f[2]00[8]01[2]00[4]80[2]00[8]f8[2]fc[2]7e[2]3f[2]00[8]04[8]73487b797d[3]790c37040602[3]06ffbf4bf4ff[4]0040b40b00[4]ff[3]bf4bf4ff[2]00[3]40b40b00[2]d2[5]9266da00[5]4090007f[8]00[8]d2[8]00[8]8081[2]8387[2]8f[2]0e0f[3]07[2]0f[2]ff[8]fe[2]fcff[5]c0[2]80ff[5]00[3]ff[5]00[3]f0[2]fc[2]f80e[3]fe[2]e0[2]c0007c7d027d00[4]7d7f7d00[2]03[2]003ebe40be00[4]befebe00[2]c0[2]fe80a0808e88[2]00[9]fe828a82f212[2]00[c]01[2]03[2]060001[2]03[2]07[2]0e00[5]80[2]c000[3]80[2]c0[2]e07b[2]7f7b7f7b7f[2]04[2]0004000400[2]ff[8]00[8]7b[6]79[2]04[6]06[2]d2[8]00[8]7f[4]4b747f[2]00[4]340b00[2]d2[5]9266da00[5]4090008f83[2]8098[2]80ff0f00[3]1000[3]ff[3]00[4]ff[2]00[2]1f0700[3]ff[3]00[4]ff[2]00[2]fffc00[3]f8f0[2]0003[2]00ffc000[3]0200[4]ff807800ff807800ff[2]8000ff[2]8000ff011e00ff011e00ff[2]0100ff[2]01f888[2]8ea080fe00[9]1e12[2]f28a82fe00[9]0409030803000f1f0c1c013801000103402080208000e0f06070003800[3]807f[4]6b60[2]4000[8]ffbf0b40b40b00[a]ff[3]bf0b40b00800[8]d2[5]92060200[8]7f[4]7b3100[a]d2[4]521200[a]7f3f[3]9d8cc8c0fdff[3]7f[2]3f[2]fe[2]f674[3]3039cf[2]ef[2]ff[3]f6e0f1[2]fb[2]7f[3]1f8e[2]c4e5e9f9fd999dcdcf[3]ef[2]767232383d7fdf[2]bf[8]7f[8]8f88[7]f0f7[7]f010[7]07f7[7]3a[8]c4[8]88[6]8f80f7[7]f010[6]f000f7[7]073e7e3e7e[2]3e[3]403e403e[2]40[3]00[1b3]1f00[8]1f[4]00[3]80180100[6]e0feff[2]00[7]1000[6]c0e000[d5]2010241f[4]1d1f0f0300[8]ff[6]dffe0400[7]f8feff[4]f7ff00[2]800020[2]10b800[3]c040c0[2]00[a8]0100[b]01030ffe3d00[7]c0797eff[2]816600[7]18ff[2]0030c0fcfd7d395fff0f0004[3]80[2]02310797b7[2]27fffcc00090[3]00[2]78fc[3]fe[4]00[a8]042080[5]41031f7f[5]3e3a34[2]3068[2]e8e0c1c3[2]c787[2]070f102c1e[3]2c00[2]e0ccde[3]cce0f01f2f0f[6]c04020[4]60e0ff[3]f0cca0400300[4]031f3c7bff[3]3fdf0f270700[5]e010[2]00[94]0100[8]01[3]3f1f0ff30c03[2]0100[4]f0fc[2]fee0[5]0080[2]0f[8]00[8]ff[8]2e[2]1e[3]5e[2]3ec0[5]80[3]87[2]070300[4]77[2]f7fbf8fcff[2]82[3]0200[2]08[2]88[3]081838f0[2]00[90]01[2]00[e]01[5]81[2]01fe[5]7e[3]80[6]00[2]0f[8]00[5]01[2]00ff[5]fe[3]3e80[2]00[5]8000[f]ff[8]00[2]10[2]00[2]20[2]f0[2]e0[4]c0[2]00[a0]41000600[3]30313e00787f[2]0f373600[3]80[3]18[2]0f000f[3]071a[2]020e3002[3]c0c4fc00c0fc[2]3cdcd800[2]f80400c0c10100[6]01[2]80008300[3]8c[2]7f007cff[2]73ad[2]00c00040[3]0080c000[2]80[4]00[3001]
+CHRUndo=00[10]ff[8]00[10]ff[18]01212377[2]7f[3]01212373[5]00[2]9092babf[3]00[2]8082[2]87[3]003c7e7a[2]663c00[2]421820[2]004200[2]3aba[4]00[2]ba00ba[2]00[2]ba007efff7[2]00ff00[4]f700f708ff00[2]3e003e[3]003c00590059[3]00590099[2]185a[2]42[2]18435b18a120b9003c[4]003c[3]52[4]427a52[2]f6[2]c0de[2]c0f6[2]f800[2]0c[2]00[4]04823014f7ff002004801055ff00ff7f[2]fff7[3]f3d3f7f3[2]db59180c2cd198880c4e5e5f7f2e6f7fff[2]f7[3]f0e7c99e253b75[2]f0e7c99e253b75[2]0ec461e9686ceccc00c061e9686ceccc003f7f7e6f7f[3]007f1f[2]1e0f1f[2]00ffefdfff[4]00ff302000[5]ffefdfff[4]00ff302000[5]ffbdfffeff[3]00ff00[7]ffbdfffeff[3]00ff00[7]4044[6]00fc00[6]ff[3]f3ed[2]ff[2]007f40[2]42[2]4c40ff[8]00ff00[6]ff[2]bfdfff[4]00ff682000[4]fcf8[2]c8b0[2]f8[2]02fc04[2]0c[2]3404b7[2]08b7[5]08[2]0008[5]ff[2]00ff[5]00[8]fffe00fe[5]00[8]ff890089[5]00[8]6f[2]7f7e7c7040016f[2]7f7e7c704001cc9e1e[2]0e06c2f0cc9e1e[2]0e06c2f06f7f6f7f7e7f6f001f[3]0f[2]0e1f00ff[7]00[9]ff[8]00[8]ff[8]40[8]f8[8]04[8]44[7]00[9]fff3ed[2]ff8000[2]40[2]42[2]4c7f8000ff[5]00[8]ff00[2]ff[5]00[8]ff00[2]f8c8b0[2]f800[3]04[2]0c[2]34fc00[2]b7[3]08b708b70008[3]0008000800ff[3]00ff00ff00[9]fe[3]00fe00fe00[9]89[3]0089008900[9]1cdebebc[2]1810001c1e3e3c[2]181000f1f97939180800[2]f0f87838180800[3]ff[4]00[4]ff[7]00ff[4]05[2]1500fa[5]e2ea00[3]ff[4]00ff[3]00[5]151d05fa[4]00eafa[2]00[5]80[2]bcb6[3]bc8000[2]3c36[3]3d0300[3]b1c1c3d30700[2]07bffff3[2]c700fc[2]ff[2]fe[2]fc00fcfef8[2]f1f0e000[b]80c0e0f07800[8]3c[2]2e[2]2f27[3]00[8]1f[2]0f[2]07[2]038300[8]c0[2]e0[2]f0[2]f8[2]00[8]1f[2]0f[2]07[2]03[2]00[8]80[2]c0[2]e0[2]f0[2]00[8]04[8]06[2]3f7d[2]797b[2]00[3]02[2]0604[4]0e9fff[4]00[8]2e[2]7fff[5]00[8]12[3]52d2[4]00[8]06[2]3f7f[5]00[8]12[3]52d2[4]00[8]80[8]0307[2]0e[5]070f1f[2]3f[2]7fff870f1f[2]3f[2]7ffefcf8[2]f0[2]e0[2]c0e0c0[2]80[2]00[b]3c1c1e0e[5]00[8]23[3]21[3]20[2]00[8]81c1c0[2]e0[2]f0[2]00[8]fc[2]fe[2]7f[2]3f[2]00[8]01[2]00[4]80[2]00[8]f8[2]fc[2]7e[2]3f[2]00[8]04[8]73487b797d[3]790c37040602[3]06ffbf4bf4ff[4]0040b40b00[4]ff[3]bf4bf4ff[2]00[3]40b40b00[2]d2[5]9266da00[5]4090007f[8]00[8]d2[8]00[8]8081[2]8387[2]8f[2]0e0f[3]07[2]0f[2]ff[8]fe[2]fcff[5]c0[2]80ff[5]00[3]ff[5]00[3]f0[2]fc[2]f80e[3]fe[2]e0[2]c0007c7d027d00[4]7d7f7d00[2]03[2]003ebe40be00[4]befebe00[2]c0[2]fe80a0808e88[2]00[9]fe828a82f212[2]00[c]01[2]03[2]060001[2]03[2]07[2]0e00[5]80[2]c000[3]80[2]c0[2]e07b[2]7f7b7f7b7f[2]04[2]0004000400[2]ff[8]00[8]7b[6]79[2]04[6]06[2]d2[8]00[8]7f[4]4b747f[2]00[4]340b00[2]d2[5]9266da00[5]4090008f83[2]8098[2]80ff0f00[3]1000[3]ff[3]00[4]ff[2]00[2]1f0700[3]ff[3]00[4]ff[2]00[2]fffc00[3]f8f0[2]0003[2]00ffc000[3]0200[4]ff807800ff807800ff[2]8000ff[2]8000ff011e00ff011e00ff[2]0100ff[2]01f888[2]8ea080fe00[9]1e12[2]f28a82fe00[9]0409030803000f1f0c1c013801000103402080208000e0f06070003800[3]807f[4]6b60[2]4000[8]ffbf0b40b40b00[a]ff[3]bf0b40b00800[8]d2[5]92060200[8]7f[4]7b3100[a]d2[4]521200[a]7f3f[3]9d8cc8c0fdff[3]7f[2]3f[2]fe[2]f674[3]3039cf[2]ef[2]ff[3]f6e0f1[2]fb[2]7f[3]1f8e[2]c4e5e9f9fd999dcdcf[3]ef[2]767232383d7fdf[2]bf[8]7f[8]8f88[7]f0f7[7]f010[7]07f7[7]3a[8]c4[8]88[6]8f80f7[7]f010[6]f000f7[7]073e7e3e7e[2]3e[3]403e403e[2]40[3]3e[2]40[2]3e40[5]00[2]4000[1a6]1f00[8]1f[4]00[3]80180100[6]e0feff[2]00[7]1000[6]c0e000[d5]2010241f[4]1d1f0f0300[8]ff[6]dffe0400[7]f8feff[4]f7ff00[2]800020[2]10b800[3]c040c0[2]00[a8]0100[b]01030ffe3d00[7]c0797eff[2]816600[7]18ff[2]0030c0fcfd7d395fff0f0004[3]80[2]02310797b7[2]27fffcc00090[3]00[2]78fc[3]fe[4]00[a8]042080[5]41031f7f[5]3e3a34[2]3068[2]e8e0c1c3[2]c787[2]070f102c1e[3]2c00[2]e0ccde[3]cce0f01f2f0f[6]c04020[4]60e0ff[3]f0cca0400300[4]031f3c7bff[3]3fdf0f270700[5]e010[2]00[94]0100[8]01[3]3f1f0ff30c03[2]0100[4]f0fc[2]fee0[5]0080[2]0f[8]00[8]ff[8]2e[2]1e[3]5e[2]3ec0[5]80[3]87[2]070300[4]77[2]f7fbf8fcff[2]82[3]0200[2]08[2]88[3]081838f0[2]00[90]01[2]00[e]01[5]81[2]01fe[5]7e[3]80[6]00[2]0f[8]00[5]01[2]00ff[5]fe[3]3e80[2]00[5]8000[f]ff[8]00[2]10[2]00[2]20[2]f0[2]e0[4]c0[2]00[a0]41000600[3]30313e00787f[2]0f373600[3]80[3]18[2]0f000f[3]071a[2]020e3002[3]c0c4fc00c0fc[2]3cdcd800[2]f80400c0c10100[6]01[2]80008300[3]8c[2]7f007cff[2]73ad[2]00c00040[3]0080c000[2]80[4]00[3001]
 
 
 CHRCopy=3e[2]40[2]3e40[5]00[2]4000[3]10[6]f000f7[7]07f010[7]07f7[7]3a[8]c4[8]80[8]0307[2]0e[5]070f1f[2]3f[2]7fff870f1f[2]3f[2]7ffefcf8[2]f0[2]e0[2]c0e0c0[2]80[2]00[b]3c1c1e0e[5]8081[2]8387[2]8f[2]0e0f[3]07[2]0f[2]ff[8]fe[2]fcff[5]c0[2]80ff[5]00[3]ff[5]00[3]f0[2]fc[2]f80e[3]fe[2]e0[2]c08f83[2]8098[2]80ff0f00[3]1000[3]ff[3]00[4]ff[2]00[2]1f0700[3]ff[3]00[4]ff[2]00[2]fffc00[3]f8f0[2]0003[2]00ffc000[3]0200[3]ff[8]00[8]ff[8]40[8]f8[8]04[8]44[7]00[9]fff3ed[2]ff8000[2]40[2]42[2]4c7f8000ff[5]00[8]ff00[2]ff[5]00[8]ff00[2]f8c8b0[2]f800[3]04[2]0c[2]34fc00[2]b7[3]08b708b70008[3]0008000800ff[3]00ff00ff00[9]fe[3]00fe00fe00[9]89[3]0089008900[c]c040[2]20[2]00[4]80[2]c0[2]001e2d3d7ebe[2]de00[2]121e217f[2]3f0001[2]02[2]0307bb00[3]01[2]00[2]06804020[2]e0f8759e0080c0[2]0060f860cf342f25eb373b3f000f1c1b14cbc7c58060e0f0e8d8e8[2]008000e010e0f0[2]bf98[2]4840211e00407f[2]3f[2]1e00[2]774bf3474b[2]90d088b40db9b1b063277cb66368bc28100880489c9f1f9f8fc71f27c300[5]040300[6]20c000[6]c000[7]f212080b07020307[2]0507[2]030100[3d82]
@@ -324,14 +324,14 @@ MetatileSet_8x8_props=00[2000]
 MetatileSet_8x8_propsUndo=00[2000]
 
 
-MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-MetatileSetLabels_8x8=Unlabeled,Unlabeled
-MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+MetatileSetLabels_8x8=Unlabeled,Unlabeled
+MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
 CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
@@ -496,18 +496,18 @@ Checkpoint_MetatileSet_8x8_props=00[2000]
 Checkpoint_MetatileSet_8x8_propsUndo=00[2000]
 
 
-Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_2x2Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_4x4Undo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
-Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8=Unlabeled,Unlabeled
+Checkpoint_MetatileSetLabels_8x8Undo=Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabels=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
-Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
+Checkpoint_CHRBankLabelsUndo=Unlabeled,Unlabeled,Unlabeled,Unlabeled
 
 
 Checkpoint_32_NTSC_MsprDuration=00000006[100]

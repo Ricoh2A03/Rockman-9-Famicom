@@ -61,23 +61,23 @@ STAGE_SELECT_STATES:
 
     ; Switch to stage select GFX bank
     STA BANK_SELECT
-    LDA #$0A
+    LDA #$06
     STA BANK_DATA
 
     LDA #$01
     STA BANK_SELECT
-    LDA #$0C
+    LDA #$08
     STA BANK_DATA
 
     ; Sprites
     LDA #$02
     STA BANK_SELECT
-    LDA #$04
+    LDA #$80
     STA BANK_DATA
 
     LDA #$03
     STA BANK_SELECT
-    LDA #$05
+    LDA #$81
     STA BANK_DATA
 
     ; Clear Sprites

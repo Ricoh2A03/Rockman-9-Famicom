@@ -164,36 +164,8 @@ MENU_SCENE_STATES:
     ; Switch to title spr bank
     LDA #%10000000
     STA BANK_SELECT
-    LDA #$04
+    LDA #$80
     STA BANK_DATA
-
-    ; Load BG palettes
-    ;LDX #$10
-    ;LDY #$00
-    @bg_pal_loop:
-    ;LDA pal_bg_title, Y
-    ;STA palBG0, Y
-
-    ;INY
-    ;DEX
-    ;BNE @bg_pal_loop
-
-    ; Update palettes flag
-    ;INC palBG_Flag
-
-    ; Load sprite palettes
-    ;LDX #$10
-    ;LDY #$00
-    @spr_pal_loop:
-    ;LDA pal_spr_title, Y
-    ;STA palSPR0, Y
-
-    ;INY
-    ;DEX
-    ;BNE @spr_pal_loop
-
-    ; Update palettes flag
-    ;INC palSPR_Flag
 
     ; Set pointer1 to title map
     LDA #<map_title_screen
@@ -235,12 +207,12 @@ MENU_SCENE_STATES:
     ; Switch to menu GFX bank
     LDA #$82
     STA BANK_SELECT
-    LDA #$08
+    LDA #$04
     STA BANK_DATA
 
     LDA #$83
     STA BANK_SELECT
-    LDA #$1F
+    LDA #$05
     STA BANK_DATA
 
     LDA #$84
@@ -250,28 +222,14 @@ MENU_SCENE_STATES:
 
     LDA #$85
     STA BANK_SELECT
-    LDA #$0E
+    LDA #$7E
     STA BANK_DATA
 
     ; Set sprite banks
     LDA #$80
     STA BANK_SELECT
-    LDA #$04
+    LDA #$80
     STA BANK_DATA
-
-    ; Load BG palettes
-    ;LDX #$10
-    ;LDY #$00
-    @bg_pal_loop:
-    ;LDA pal_bg_menu_initial, Y
-    ;STA palBG0, Y
-
-    ;INY
-    ;DEX
-    ;BNE @bg_pal_loop
-
-    ; Update palettes flag
-    ;INC palBG_Flag
 
     ; Clear Sprites
     JSR ClearSprites
@@ -281,9 +239,6 @@ MENU_SCENE_STATES:
     STA map_ptr
     LDA #>map_menu_screen_main
     STA map_ptr + 1
-
-    ; Buffer first 4 rows
-    ;JSR BufferNametable
 
     ; Set target nametable for updates
     LDA #$20
@@ -353,9 +308,6 @@ MENU_SCENE_STATES:
     ; IRQ routine ID
     LDA #$00
     STA IRQ_id
-
-    ;LDA #$01
-    ;JSR InitFade
 
     RTS
 .endproc
@@ -545,7 +497,7 @@ MENU_SCENE_STATES:
     ; Set font tiles
     LDA #%10000101
     STA BANK_SELECT
-    LDA #$0E
+    LDA #$7E
     STA BANK_DATA
 
     LDA PPU_CONTROL_FLAGS
